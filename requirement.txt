@@ -1,0 +1,17 @@
+we need to build a mobile app for a home tuition agency I'll tell you about their business and some requirements you suggest me the other missing or additional requirements. Their business is a home tuition agency which contains 3 kind of users 
+admin: can schedule demo for client with the tutor if demo is not satisfactory admin can schedule another demo with other tutor recursively
+if the demo is satisfied admin will create a chat group for tutor,parent and admin where all the communication about the tuiton will happen and tuiton maintains an excel sheet about the number of classes and in the month end tuitor needs to share that sheet with the admin and then admin share it to the parent to ask payment . after parents pay to admin in returu admin will pay some amount to tutor.
+they have clients from different countries in different timezones. and they have tutors who covers all kind of syllabus according to parents choices.
+tutor: can attend demo scheduled by admin, if the demo is satisfactory he'll continue to take classes for the kid. maintains class attendance. 
+client: can request for a demo. make payments if they want additional tuitions while there are running tuitions then also they can request demos for other tuitions . Tutor Registration
+In-app payments(parent to admin and admin to tutor)
+Notifications
+Remainders (Tutor and parents→ class,demos),(month end - admin,parents about payment)
+Dashboard for admin - total classes,online vs offline, total tutors, clients, revenue generated statistics
+Tutor profile - assigned tuitions,tuition details, payment details
+Chat - parent,tutor,admin and admin&all tutors
+Class attendance maintenance up to date
+Kids performance tracking(optional for now)
+Class related files - HW,Tests….
+
+there are the requirements that we figured out so far please add your thoughts also
