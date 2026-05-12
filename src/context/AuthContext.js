@@ -116,6 +116,35 @@ export function AuthProvider({ children }) {
     }
   }
 
+  const loginWithOTP = async (userData) => {
+    /**
+     * Login user after successful OTP verification
+     * @param {object} userData - User data from OTP verification response
+     */
+    try {
+      // Set user in context to trigger redirect
+      setUser(userData);
+      
+      // Store in secure storage
+      await SafeStorage.setItemAsync('user_session', JSON.stringify(userData));
+
+      // Handle parent's child selection
+      if (userData.role === 'parent' && userData.children && userData.children.length > 0) {
+        const lastChild = await SafeStorage.getItemAsync('last_selected_child');
+        if (lastChild && userData.children.some(c => c.id === lastChild)) {
+          setSelectedChildId(lastChild);
+        } else {
+          setSelectedChildId(userData.children[0].id);
+        }
+      }
+
+      return userData;
+    } catch (error) {
+      console.error('Failed to login with OTP:', error);
+      throw error;
+    }
+  };
+
   const login = async (email, password) => {
     return new Promise(async (resolve, reject) => {
       const foundUser = MOCK_USERS[email.toLowerCase()];
@@ -162,7 +191,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout, selectedChildId, setSelectedChildId }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout, loginWithOTP, selectedChildId, setSelectedChildId }}>
       {children}
     </AuthContext.Provider>
   );
